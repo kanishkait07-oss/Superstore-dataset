@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superstore Business Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>Superstore</span></a>
+    <nav>
+      <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#products"><span>◫</span> Products</a>
+      <a class="nav-item" href="#geography"><span>⌖</span> Geography</a>
+      <a class="nav-item" href="#discounts"><span>%</span> Discounts</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Retail analytics</p>
+        <h1>Business overview</h1>
+      </div>
+      <div class="filters">
+        <select id="regionFilter" aria-label="Filter by region"><option value="All">All regions</option></select>
+        <select id="segmentFilter" aria-label="Filter by segment"><option value="All">All segments</option></select>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option></select>
+      </div>
+    </header>
+
+    <section id="overview">
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="chart-grid">
+        <article class="card card-wide"><div class="card-head"><div><p>Sales performance</p><h2>Region comparison</h2></div></div><div id="regionChart" class="chart"></div></article>
+        <article class="card"><div class="card-head"><div><p>Product mix</p><h2>Category sales</h2></div></div><div id="categoryChart" class="chart"></div></article>
+        <article class="card"><div class="card-head"><div><p>Customer mix</p><h2>Segment contribution</h2></div></div><div id="segmentChart" class="chart"></div></article>
+        <article class="card card-wide"><div class="card-head"><div><p>Profitability</p><h2>Sub-category profit</h2></div></div><div id="subcategoryChart" class="chart"></div></article>
+      </div>
+    </section>
+
+    <section id="products" class="chart-grid">
+      <article class="card card-wide"><div class="card-head"><div><p>Risk matrix</p><h2>High sales, low profit</h2></div></div><div id="riskChart" class="chart"></div></article>
+      <article class="card"><div class="card-head"><div><p>Fulfillment</p><h2>Shipping mode margin</h2></div></div><div id="shipChart" class="chart"></div></article>
+    </section>
+
+    <section id="geography" class="chart-grid">
+      <article class="card card-wide"><div class="card-head"><div><p>Location performance</p><h2>Lowest-profit states</h2></div></div><div id="stateChart" class="chart"></div></article>
+      <article class="card"><div class="card-head"><div><p>Local performance</p><h2>Lowest-profit cities</h2></div></div><div id="cityChart" class="chart"></div></article>
+    </section>
+
+    <section id="discounts" class="chart-grid">
+      <article class="card card-wide"><div class="card-head"><div><p>Pricing analysis</p><h2>Profit margin by discount band</h2></div></div><div id="discountChart" class="chart"></div></article>
+      <article class="card"><div class="card-head"><div><p>Data note</p><h2>Available source fields</h2></div></div><div id="dataNote" class="data-note"></div></article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
